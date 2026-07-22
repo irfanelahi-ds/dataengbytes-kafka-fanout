@@ -1,0 +1,41 @@
+[
+  {
+    "event_id": "EVT_50005",
+    "version": 1,
+    "start_time": "2024-07-11",
+    "end_time": "2024-07-11",
+    "resolution_time": "2024-07-11",
+    "status": "Completed",
+    "entities": [
+      {
+        "entity_id": "EVT_50005/001",
+        "start_time": "2024-07-11",
+        "end_time": "2024-07-11",
+        "status": "Completed",
+        "execution": {
+          "execution_timestamp": "2024-07-11T16:41:11.111Z",
+          "on_network": false,
+          "access": "WiFi"
+        },
+        "event_details": {
+          "plan_change": {
+            "msisdn": "+15557654321",
+            "old_plan": "BASIC_10GB",
+            "new_plan": "UNLTD_5G",
+            "channel": "APP",
+            "discount_applied": true
+          }
+        },
+        "participants": {
+          "site": { "code": "SITE_REMOTE" },
+          "subscriber": { "code": "SUB_MNO555" }
+        }
+      }
+    ],
+    "source_system_metadata": {
+      "application": "BSS_ORDERS",
+      "environment": "PROD"
+    }
+  }
+]
+

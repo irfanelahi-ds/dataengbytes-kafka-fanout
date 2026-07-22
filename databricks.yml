@@ -1,0 +1,115 @@
+bundle:
+  name: telco-streaming-demo
+
+workspace:
+  root_path: /Workspace/Users/${var.username}/telco_kafka_sdp_demo
+
+variables:
+  username: { description: Workspace username }
+  catalog: { description: Unity Catalog catalog }
+  schema: { description: Unity Catalog schema (DLT target) }
+  warehouse_id: { description: SQL Warehouse ID }
+  src_kafka_server: { description: Source Kafka bootstrap server }
+  src_kafka_topic: { description: Source Kafka topic }
+  src_kafka_username: { description: Source Kafka username }
+  src_kafka_password: { description: Source Kafka password }
+  tgt_kafka_server: { description: Target Kafka bootstrap server }
+  tgt_kafka_topic: { description: Target Kafka topic }
+  tgt_kafka_username: { description: Target Kafka username }
+  tgt_kafka_password: { description: Target Kafka password }
+  tgt_kafka_topic_mutated: { description: Target Kafka topic (mutated) }
+  volume_name: { description: Managed volume name to store CA.pem }
+
+resources:
+  pipelines:
+    telco_pipeline:
+      name: Telco Streaming Demo Pipeline
+      catalog: ${var.catalog}
+      target: ${var.schema}
+      serverless: true
+      continuous: true
+      libraries:
+        - file:
+            path: demo_code/sdp_pipeline/transformations/01_raw_streaming_table.sql
+        - file:
+            path: demo_code/sdp_pipeline/transformations/02_transformed_streaming_table.sql
+        - file:
+            path: demo_code/sdp_pipeline/transformations/03a_append_flows_kafka.py
+        - file:
+            path: demo_code/sdp_pipeline/transformations/03b_downstream_kafka_sink.py
+        - file:
+            path: demo_code/sdp_pipeline/transformations/03c_udf_mutation_kafka.py
+      configuration:
+        src_kafka_server: ${var.src_kafka_server}
+        src_kafka_topic: ${var.src_kafka_topic}
+        src_kafka_ssl_truststore_location: /Volumes/${var.catalog}/${var.schema}/${var.volume_name}/ca.pem
+        src_kafka_username: ${var.src_kafka_username}
+        src_kafka_password: ${var.src_kafka_password}
+        tgt_kafka_server: ${var.tgt_kafka_server}
+        tgt_kafka_topic: ${var.tgt_kafka_topic}
+        tgt_kafka_username: ${var.tgt_kafka_username}
+        tgt_kafka_password: ${var.tgt_kafka_password}
+        tgt_kafka_ssl_truststore_location: /Volumes/${var.catalog}/${var.schema}/${var.volume_name}/ca.pem
+        tgt_kafka_topic_mutated: ${var.tgt_kafka_topic_mutated}
+        app_catalog: ${var.catalog}
+        app_schema: ${var.schema}
+
+  schemas:
+    demo_schema:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}
+      comment: Kafka-to-Kafka SDP demo target schema
+
+  volumes:
+    ca_volume:
+      name: ${var.volume_name}
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.demo_schema.name}
+      volume_type: MANAGED
+
+  jobs:
+    setup_udf_and_seed:
+      name: Setup UDF and seed reference
+      tasks:
+        - task_key: create_function
+          sql_task:
+            file:
+              path: dab/sql/create_udf.sql
+            warehouse_id: ${var.warehouse_id}
+            parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: seed_reference
+          depends_on:
+            - task_key: create_function
+          sql_task:
+            file:
+              path: dab/sql/seed_ref.sql
+            warehouse_id: ${var.warehouse_id}
+            parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+
+
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://<your-workspace-host>
+    variables:
+      username: <your-username>
+      catalog: <your_catalog>
+      schema: <your_schema>
+      volume_name: <your_volume>
+      warehouse_id: <your-warehouse-id>
+      src_kafka_server: kafka-12345-irfanelahi-8312.h.aivencloud.com:11788
+      src_kafka_topic: src_topic_02
+      src_kafka_username: avnadmin        # e.g. avnadmin
+      src_kafka_password: AVNS_password
+      tgt_kafka_server: kafka-12345-irfanelahi-8312.h.aivencloud.com:11788
+      tgt_kafka_topic: out_aug_topic_02
+      tgt_kafka_username: avnadmin
+      tgt_kafka_password: AVNS_AVNS_password
+      tgt_kafka_topic_mutated: out_mut_topic_02
+      
+

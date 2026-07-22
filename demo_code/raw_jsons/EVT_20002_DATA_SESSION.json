@@ -1,0 +1,40 @@
+[
+  {
+    "event_id": "EVT_20002",
+    "version": 2,
+    "start_time": "2024-11-01",
+    "end_time": "2024-11-01",
+    "status": "Completed",
+    "entities": [
+      {
+        "entity_id": "EVT_20002/001",
+        "start_time": "2024-11-01",
+        "end_time": "2024-11-01",
+        "status": "Completed",
+        "execution": {
+          "execution_timestamp": "2024-11-01T14:02:10.501Z",
+          "on_network": true,
+          "access": "5G"
+        },
+        "event_details": {
+          "data_session": {
+            "msisdn": "+15559876543",
+            "bytes_up": 7340032,
+            "bytes_down": 18350080,
+            "apn": "internet",
+            "cell_id": "NYC-CELL-0456"
+          }
+        },
+        "participants": {
+          "site": { "code": "SITE_NYC_05" },
+          "subscriber": { "code": "SUB_XYZ789" }
+        }
+      }
+    ],
+    "source_system_metadata": {
+      "application": "PCF_STREAM_B",
+      "environment": "EOD"
+    }
+  }
+]
+

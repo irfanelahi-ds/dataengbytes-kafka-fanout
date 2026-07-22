@@ -1,0 +1,40 @@
+[
+  {
+    "event_id": "EVT_30003",
+    "version": 1,
+    "start_time": "2024-09-20",
+    "end_time": "2024-09-21",
+    "resolution_time": "2024-09-21",
+    "status": "Completed",
+    "entities": [
+      {
+        "entity_id": "EVT_30003/001",
+        "start_time": "2024-09-20",
+        "end_time": "2024-09-21",
+        "status": "Completed",
+        "execution": {
+          "execution_timestamp": "2024-09-20T08:33:20.000Z",
+          "on_network": true,
+          "access": "4G"
+        },
+        "event_details": {
+          "network_alarm": {
+            "severity": "MAJOR",
+            "alarm_code": "CELL_DOWN",
+            "cell_id": "SFO-CELL-1001",
+            "affected_users": 1250
+          }
+        },
+        "participants": {
+          "site": { "code": "SITE_SFO_10" },
+          "subscriber": { "code": "SUB_DEF456" }
+        }
+      }
+    ],
+    "source_system_metadata": {
+      "application": "NMS_CORE",
+      "environment": "INTRADAY"
+    }
+  }
+]
+

@@ -1,0 +1,40 @@
+[
+  {
+    "event_id": "EVT_10001",
+    "version": 1,
+    "start_time": "2024-10-12",
+    "end_time": "2024-10-12",
+    "status": "Completed",
+    "entities": [
+      {
+        "entity_id": "EVT_10001/001",
+        "start_time": "2024-10-12",
+        "end_time": "2024-10-12",
+        "status": "Completed",
+        "execution": {
+          "execution_timestamp": "2024-10-12T10:23:45.123Z",
+          "on_network": true,
+          "access": "4G"
+        },
+        "event_details": {
+          "call_record": {
+            "msisdn": "+15551234567",
+            "duration_sec": 183,
+            "call_type": "MO",
+            "cell_id": "NYC-CELL-0123",
+            "imei": "356938035643809"
+          }
+        },
+        "participants": {
+          "site": { "code": "SITE_NYC_01" },
+          "subscriber": { "code": "SUB_ABC123" }
+        }
+      }
+    ],
+    "source_system_metadata": {
+      "application": "NET_FLOW_A",
+      "environment": "PROD"
+    }
+  }
+]
+

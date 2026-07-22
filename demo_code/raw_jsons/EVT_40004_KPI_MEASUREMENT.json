@@ -1,0 +1,40 @@
+[
+  {
+    "event_id": "EVT_40004",
+    "version": 3,
+    "start_time": "2024-08-05",
+    "end_time": "2024-08-05",
+    "status": "Completed",
+    "entities": [
+      {
+        "entity_id": "EVT_40004/002",
+        "start_time": "2024-08-05",
+        "end_time": "2024-08-05",
+        "status": "Completed",
+        "execution": {
+          "execution_timestamp": "2024-08-05T12:05:30.900Z",
+          "on_network": true,
+          "access": "5G"
+        },
+        "event_details": {
+          "kpi_measurement": {
+            "cell_id": "LDN-CELL-2211",
+            "rsrp_avg": -96.2,
+            "sinr_avg": 21.4,
+            "throughput_mbps": 182.5,
+            "sample_count": 1024
+          }
+        },
+        "participants": {
+          "site": { "code": "SITE_LDN_22" },
+          "subscriber": { "code": "SUB_GHI321" }
+        }
+      }
+    ],
+    "source_system_metadata": {
+      "application": "RAN_MON_Q",
+      "environment": "OVERNIGHT"
+    }
+  }
+]
+

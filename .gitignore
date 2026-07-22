@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Databricks
+.databricks
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local secrets / certs — never commit real Kafka creds or the CA cert
+*.pem
+.env
